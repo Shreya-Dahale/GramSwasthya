@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GramSwasthya - Connecting Rural India to Timely Healthcare</title>
+  <!-- Google Fonts: Outfit for Headings, Inter for Body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="state-login">
+
+  <!-- ========================================== -->
+  <!-- 1. LOGIN & OTP VERIFICATION PAGE -->
+  <!-- ========================================== -->
+  <main class="login-wrapper" id="loginWrapper">
+    <div class="login-container">
+      
+      <!-- Brand & Header -->
+      <header class="login-brand">
+        <div class="logo-container">
+          <svg class="app-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="48" height="48" rx="12" fill="url(#logoGrad)" />
+            <!-- Clean medical cross with green leaf accents -->
+            <path d="M24 12V36" stroke="white" stroke-width="5" stroke-linecap="round"/>
+            <path d="M12 24H36" stroke="white" stroke-width="5" stroke-linecap="round"/>
+            <path d="M29 17C31.5 14.5 35 15 36 16C37 17 37.5 20.5 35 23C32.5 25.5 29 25 28 24C27 23 26.5 19.5 29 17Z" fill="#A7F3D0" opacity="0.8"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#059669" />
+                <stop offset="1" stop-color="#0D9488" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1 class="app-title">GramSwasthya</h1>
+        <p class="app-tagline">Connecting rural patients to timely healthcare and specialists.</p>
+      </header>
+
+      <!-- Login Card -->
+      <section class="login-card">
+        
+        <!-- Tab/Title headers -->
+        <div class="card-header">
+          <h2>Sign In</h2>
+          <p>Access your health dashboard in seconds</p>
+        </div>
+
+        <!-- Flow 1: Mobile Number Login -->
+        <div class="auth-flow-step active" id="stepMobile">
+          <form class="auth-form" id="mobileForm" onsubmit="return false;">
+            <div class="form-group">
+              <label for="phoneNumber">Mobile Number</label>
+              <div class="phone-input-wrapper">
+                <div class="country-code">
+                  <span class="flag">🇮🇳</span>
+                  <span class="code">+91</span>
+                </div>
+                <input 
+                  type="tel" 
+                  id="phoneNumber" 
+                  name="phoneNumber" 
+                  placeholder="Enter 10-digit mobile number" 
+                  maxlength="10" 
+                  pattern="[6-9][0-9]{9}"
+                  required 
+                  autocomplete="tel-national"
+                >
+              </div>
+              <span class="helper-text">We will send you a 6-digit OTP verification code</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="btnGetOtp">
+              <span>Get OTP</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Flow 2: OTP Verification (hidden initially) -->
+        <div class="auth-flow-step" id="stepOtp">
+          <form class="auth-form" id="otpForm" onsubmit="return false;">
+            <div class="form-group">
+              <div class="otp-header">
+                <label>Verification Code</label>
+                <button type="button" class="btn-link" id="btnEditPhone">Change Number</button>
+              </div>
+              <p class="otp-sent-text">Enter the 6-digit code sent to <strong id="displayPhone">+91 XXXXX XXXXX</strong></p>
+              
+              <div class="otp-inputs-container">
+                <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" required aria-label="OTP Digit 1">
+                <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" required aria-label="OTP Digit 2">
+                <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" required aria-label="OTP Digit 3">
+                <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" required aria-label="OTP Digit 4">
+                <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" required aria-label="OTP Digit 5">
+                <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" required aria-label="OTP Digit 6">
+              </div>
+              
+              <div class="otp-footer">
+                <span class="timer-text">Resend code in <span id="otpTimer">00:59</span></span>
+                <button type="button" class="btn-link d-none" id="btnResendOtp">Resend OTP</button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="btnVerifyOtp">
+              <span>Verify & Login</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </button>
+          </form>
+        </div>
+
+      </section>
+
+      <!-- Target User Friendly Footer Guidance -->
+      <footer class="login-footer">
+        <div class="guidance-chip">
+          <span class="chip-icon">💡</span>
+          <p>For assistance, speak to your local Gram Panchayat or ASHA worker.</p>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+
+  <!-- ========================================== -->
+  <!-- 2. HOMEPAGE DASHBOARD LAYOUT -->
+  <!-- ========================================== -->
+  <div class="app-layout" id="appLayout">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      
+      <!-- Brand Area in Sidebar -->
+      <div class="sidebar-brand">
+        <div class="logo-container">
+          <svg class="app-logo-small" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="48" height="48" rx="12" fill="url(#sideLogoGrad)" />
+            <path d="M24 12V36" stroke="white" stroke-width="5" stroke-linecap="round"/>
+            <path d="M12 24H36" stroke="white" stroke-width="5" stroke-linecap="round"/>
+            <path d="M29 17C31.5 14.5 35 15 36 16C37 17 37.5 20.5 35 23C32.5 25.5 29 25 28 24C27 23 26.5 19.5 29 17Z" fill="#A7F3D0" opacity="0.8"/>
+            <defs>
+              <linearGradient id="sideLogoGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#059669" />
+                <stop offset="1" stop-color="#0D9488" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h2 class="sidebar-title">GramSwasthya</h2>
+          <p class="sidebar-tagline">Rural Health Platform</p>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="sidebar-nav">
+        <ul>
+          <li>
+            <a href="#dashboard" class="nav-item active" id="navDashboard">
+              <span class="nav-icon">🏠</span>
+              <span class="nav-label">Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#healthcard" class="nav-item" id="navHealthCard">
+              <span class="nav-icon">🪪</span>
+              <span class="nav-label">My Health Card</span>
+            </a>
+          </li>
+          <li>
+            <a href="#reminders" class="nav-item" id="navReminders">
+              <span class="nav-icon">💊</span>
+              <span class="nav-label">Medical Reminders</span>
+            </a>
+          </li>
+          <li>
+            <a href="#tips" class="nav-item" id="navTips">
+              <span class="nav-icon">💡</span>
+              <span class="nav-label">Health Tips</span>
+            </a>
+          </li>
+          <li>
+            <a href="#specialist" class="nav-item" id="navSpecialist">
+              <span class="nav-icon">👨‍⚕️</span>
+              <span class="nav-label">Specialist Connect</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Sidebar Footer (Aided User Details) -->
+      <div class="sidebar-footer">
+        <div class="assisted-mode-indicator">
+          <span class="status-dot green"></span>
+          <span>Elderly Assisted Mode Active</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN APP WRAPPER -->
+    <div class="main-wrapper">
+      
+      <!-- TOP NAV BAR -->
+      <header class="top-nav">
+        <!-- Dashboard title or path -->
+        <div class="nav-left">
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+
+        <!-- Notifications and Profile -->
+        <div class="nav-right">
+          <!-- Notification Bell -->
+          <div class="notification-container">
+            <button class="icon-btn" aria-label="Notifications" id="notificationBtn">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bell-icon">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <!-- Unread badge indicator -->
+              <span class="notification-badge">3</span>
+            </button>
+            
+            <!-- Quick Notification Dropdown (Styling purpose only) -->
+            <div class="notification-dropdown" id="notificationDropdown">
+              <div class="dropdown-header">
+                <h3>Recent Alerts</h3>
+                <button class="mark-read-btn">Mark all read</button>
+              </div>
+              <div class="dropdown-body">
+                <div class="notification-item unread">
+                  <div class="noti-icon red">💊</div>
+                  <div class="noti-content">
+                    <p class="noti-text">Take <strong>Metformin (500mg)</strong> with dinner in 30 mins.</p>
+                    <span class="noti-time">Just now</span>
+                  </div>
+                </div>
+                <div class="notification-item unread">
+                  <div class="noti-icon green">👨‍⚕️</div>
+                  <div class="noti-content">
+                    <p class="noti-text">Dr. Alok Verma confirmed your Tele-health appointment for tomorrow.</p>
+                    <span class="noti-time">2 hours ago</span>
+                  </div>
+                </div>
+                <div class="notification-item">
+                  <div class="noti-icon yellow">💡</div>
+                  <div class="noti-content">
+                    <p class="noti-text">Weekly Health Tip: Tips to manage joint pains during monsoon.</p>
+                    <span class="noti-time">Yesterday</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- User Profile Icon / Quick Card -->
+          <div class="profile-container">
+            <button class="profile-trigger" id="profileBtn" aria-label="User Profile">
+              <div class="profile-info">
+                <span class="profile-name">Ramesh Kumar</span>
+                <span class="profile-role">Patient (Age: 62)</span>
+              </div>
+              <div class="profile-avatar-wrapper">
+                <!-- Fallback premium styled SVG/CSS avatar -->
+                <div class="avatar-fallback">RK</div>
+                <div class="avatar-status"></div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- DYNAMIC CONTENT SECTIONS -->
+      <main class="content-container">
+        
+        <!-- SECTION 1: DASHBOARD CONTENT (Active by default) -->
+        <section id="contentDashboard" class="content-section active">
+          
+          <!-- Welcome Bar -->
+          <div class="welcome-card">
+            <div class="welcome-text-area">
+              <h2>Namaste, Ramesh Kumar! 👋</h2>
+              <p>Welcome back to GramSwasthya. Here is your health overview for today.</p>
+            </div>
+            <div class="voice-assistant-cta">
+              <span class="voice-wave">
+                <span></span><span></span><span></span>
+              </span>
+              <button class="btn btn-secondary voice-btn">
+                <span>🎤 Listen in Hindi (सुनिए)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Four Large Action Cards with Icons and Illustrations -->
+          <div class="dashboard-grid action-cards-grid">
+            <!-- Card 1: Symptom Checker -->
+            <div class="action-card card-symptom" id="cardSymptomChecker">
+              <div class="action-card-illustration">
+                <span class="illustration-emoji">🔍🤖</span>
+              </div>
+              <div class="action-card-info">
+                <h3>Symptom Checker</h3>
+                <p>Describe symptoms in voice or text and get immediate severity levels.</p>
+                <span class="action-card-btn-text">Start Checkup →</span>
+              </div>
+            </div>
+
+            <!-- Card 2: Health Card Generator -->
+            <div class="action-card card-health-gen" id="cardHealthGen">
+              <div class="action-card-illustration">
+                <span class="illustration-emoji">🪪✨</span>
+              </div>
+              <div class="action-card-info">
+                <h3>Health Card Generator</h3>
+                <p>Generate, view, and print your digital GramSwasthya health card details.</p>
+                <span class="action-card-btn-text">Open Health Card →</span>
+              </div>
+            </div>
+
+            <!-- Card 3: Emergency SOS -->
+            <div class="action-card card-sos" id="cardEmergencySos">
+              <div class="action-card-illustration animate-pulse-sos">
+                <span class="illustration-emoji">🚨🚑</span>
+              </div>
+              <div class="action-card-info">
+                <h3>Emergency SOS</h3>
+                <p>Instantly alert local health workers, family, or call an ambulance.</p>
+                <span class="action-card-btn-text text-danger">ACTIVATE SOS NOW →</span>
+              </div>
+            </div>
+
+            <!-- Card 4: Health Records -->
+            <div class="action-card card-records" id="cardHealthRecordsBtn">
+              <div class="action-card-illustration">
+                <span class="illustration-emoji">📁🩺</span>
+              </div>
+              <div class="action-card-info">
+                <h3>Health Records</h3>
+                <p>Access past medical prescriptions, clinical checks, and test reports.</p>
+                <span class="action-card-btn-text">View Records →</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Updates & Upcoming Appointments Panels -->
+          <div class="dashboard-footer-grid">
+            
+            <!-- Recent Updates -->
+            <div class="dashboard-panel panel-updates">
+              <div class="panel-header">
+                <h3>📢 Recent Updates</h3>
+                <span class="badge badge-accent">Community</span>
+              </div>
+              <div class="panel-body">
+                <div class="update-feed-item">
+                  <span class="update-icon font-emoji">🗓️</span>
+                  <div class="update-info">
+                    <h4>ASHA Vaccination Camp at Panchayat Bhawan</h4>
+                    <p>Friday, June 26 from 9:00 AM to 4:00 PM. Free diabetes screening.</p>
+                    <span class="update-date">2 hours ago</span>
+                  </div>
+                </div>
+                <div class="update-feed-item">
+                  <span class="update-icon font-emoji">🦟</span>
+                  <div class="update-info">
+                    <h4>Monsoon Advisory: Dengue Prevention</h4>
+                    <p>Avoid standing water around your home. Cover water containers.</p>
+                    <span class="update-date">Yesterday</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Upcoming Appointments -->
+            <div class="dashboard-panel panel-appointments">
+              <div class="panel-header">
+                <h3>📅 Upcoming Appointments</h3>
+                <span class="badge badge-info">Next Appointment</span>
+              </div>
+              <div class="panel-body">
+                <div class="appointment-feed-item">
+                  <div class="appt-date-block">
+                    <span class="month">JUN</span>
+                    <span class="day">24</span>
+                  </div>
+                  <div class="appt-info">
+                    <h4>Dr. Alok Verma</h4>
+                    <p>Cardiologist • Video Consultation</p>
+                    <span class="appt-time">🕒 Tomorrow, 10:30 AM</span>
+                  </div>
+                  <button class="btn btn-primary btn-sm join-appt-btn" id="btnJoinVideo">Join Call</button>
+                </div>
+                <div class="appointment-feed-item">
+                  <div class="appt-date-block">
+                    <span class="month">JUN</span>
+                    <span class="day">29</span>
+                  </div>
+                  <div class="appt-info">
+                    <h4>Gram Panchayat Clinic</h4>
+                    <p>General Health Checkup • ASHA Assisted</p>
+                    <span class="appt-time">🕒 Monday, 09:00 AM</span>
+                  </div>
+                  <span class="appt-status-tag">Confirmed</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- SECTION 2: HEALTH CARD CONTENT (Hidden by default) -->
+        <section id="contentHealthCard" class="content-section">
+          <div class="health-card-layout-wrapper">
+            
+            <!-- Left: Card Data Entry Form -->
+            <div class="health-card-form-panel">
+              <div class="panel-header-simple">
+                <h3>📝 Edit Patient Details</h3>
+                <p>Fill out the form below to update your digital Health Card details.</p>
+              </div>
+              <form id="healthCardForm" onsubmit="return false;" class="card-form-grid">
+                <div class="form-row-two">
+                  <div class="form-group">
+                    <label for="pName">Patient Name</label>
+                    <input type="text" id="pName" placeholder="e.g. Ramesh Kumar" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="pAge">Age (Years)</label>
+                    <input type="number" id="pAge" min="0" max="120" placeholder="e.g. 62" required>
+                  </div>
+                </div>
+
+                <div class="form-row-two">
+                  <div class="form-group">
+                    <label for="pGender">Gender</label>
+                    <select id="pGender" required>
+                      <option value="">Select Gender</option>
+                      <option value="Male">Male (पुरुष)</option>
+                      <option value="Female">Female (महिला)</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="pBlood">Blood Group</label>
+                    <select id="pBlood" required>
+                      <option value="">Select Blood Group</option>
+                      <option value="A+">A+</option>
+                      <option value="A-">A-</option>
+                      <option value="B+">B+</option>
+                      <option value="B-">B-</option>
+                      <option value="AB+">AB+</option>
+                      <option value="AB-">AB-</option>
+                      <option value="O+">O+</option>
+                      <option value="O-">O-</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="pAbha">ABHA ID Number (Digital Health ID)</label>
+                  <input type="text" id="pAbha" placeholder="e.g. 91-8204-5820-9024" maxlength="19" required>
+                  <span class="helper-text">14-digit government ABHA health ID format (e.g. XX-XXXX-XXXX-XXXX)</span>
+                </div>
+
+                <div class="form-row-two">
+                  <div class="form-group">
+                    <label for="pPhone">Primary Mobile Number</label>
+                    <input type="tel" id="pPhone" placeholder="10-digit number" maxlength="10" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="pAsha">ASHA Health Worker Name</label>
+                    <input type="text" id="pAsha" placeholder="e.g. Sunita Devi" required>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="pAllergies">Medical Allergies (if any)</label>
+                  <input type="text" id="pAllergies" placeholder="e.g. Penicillin, Sulfa drugs, None" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="pDiseases">Existing Diseases / Chronic Conditions</label>
+                  <input type="text" id="pDiseases" placeholder="e.g. Diabetes, Hypertension, Asthma" required>
+                </div>
+
+                <div class="form-row-two">
+                  <div class="form-group">
+                    <label for="pEmergencyName">Emergency Contact Name</label>
+                    <input type="text" id="pEmergencyName" placeholder="e.g. Vijay Kumar (Son)" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="pEmergencyPhone">Emergency Contact Number</label>
+                    <input type="tel" id="pEmergencyPhone" placeholder="10-digit number" maxlength="10" required>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="pAddress">Residential Address / Village</label>
+                  <input type="text" id="pAddress" placeholder="e.g. Village Rampur, Block Soraon, Prayagraj, UP" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="btnSaveHealthCard">Save & Update Health Card</button>
+              </form>
+            </div>
+
+            <!-- Right: Interactive generated card visualizer -->
+            <div class="health-card-preview-panel">
+              <div class="panel-header-simple">
+                <h3>🪪 Live Digital Health Card</h3>
+                <p>Preview of the generated national health ID card (Double-sided view).</p>
+              </div>
+
+              <div class="double-sided-card-container">
+                
+                <!-- Card Front Side -->
+                <div class="digital-hcard card-front-view">
+                  <div class="hcard-banner">
+                    <div class="banner-left">
+                      <span class="emblem">🇮🇳</span>
+                      <div>
+                        <h5>GramSwasthya Pass</h5>
+                        <p>Ministry of Rural Health & Welfare</p>
+                      </div>
+                    </div>
+                    <span class="gov-seal">APPROVED</span>
+                  </div>
+                  <div class="hcard-body">
+                    <div class="hcard-profile-column">
+                      <div class="hcard-avatar-circle" id="cardFrontAvatar">RK</div>
+                      <span class="hcard-blood-badge" id="cardFrontBlood">O+</span>
+                    </div>
+                    <div class="hcard-details-column">
+                      <h4 id="cardFrontName">Ramesh Kumar</h4>
+                      <div class="hcard-details-grid">
+                        <div><span>ABHA ID:</span> <strong id="cardFrontAbha">91-8204-5820-9024</strong></div>
+                        <div><span>Age/Gender:</span> <strong id="cardFrontAgeGen">62 / Male</strong></div>
+                        <div><span>Village/Dist:</span> <strong id="cardFrontDist">Prayagraj, UP</strong></div>
+                      </div>
+                    </div>
+                    <div class="hcard-qr-box">
+                      <img id="cardFrontQr" src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=GS-91820458209024" alt="Patient QR Code">
+                      <span class="qr-label">SCAN FOR PROFILE</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Card Back Side -->
+                <div class="digital-hcard card-back-view">
+                  <div class="hcard-banner back-banner">
+                    <h5>🚨 Medical Profile & Emergency Contacts</h5>
+                  </div>
+                  <div class="hcard-body back-body">
+                    <div class="hcard-details-grid full-grid">
+                      <div><span>Allergies:</span> <strong id="cardBackAllergies">Penicillin</strong></div>
+                      <div><span>Existing Diseases:</span> <strong id="cardBackDiseases">Diabetes, Hypertension</strong></div>
+                      <div><span>Emergency Contact:</span> <strong id="cardBackEmergency">Vijay Kumar (Son) - +91 9876543210</strong></div>
+                      <div><span>Home Address:</span> <strong id="cardBackAddress">Village Rampur, Soraon, Prayagraj, UP</strong></div>
+                      <div><span>Primary Mobile:</span> <strong id="cardBackPhone">+91 9988776655</strong></div>
+                      <div><span>Assigned ASHA Worker:</span> <strong id="cardBackAsha">Sunita Devi (+91 8877665544)</strong></div>
+                    </div>
+                    <div class="hcard-footer-note">
+                      <p>This card is certified under the National Rural Digital Health Scheme.</p>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Action triggers -->
+              <div class="card-preview-actions">
+                <button class="btn btn-outline" id="btnPrintCard">🖨️ Print Health Card</button>
+                <button class="btn btn-outline" id="btnDownloadCard">💾 Save Card PDF</button>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+        <!-- SECTION 3: MEDICAL REMINDERS (Hidden by default) -->
+        <section id="contentReminders" class="content-section">
+          <h2>Medical Reminders</h2>
+          <p>Manage your daily schedule for pills and medical intake.</p>
+          <div class="empty-state-card">
+            <span class="empty-icon">💊</span>
+            <h3>No other reminders for today</h3>
+            <p>You have taken 1 out of 2 scheduled doses. Keep up the healthy habit!</p>
+          </div>
+        </section>
+
+        <!-- SECTION 4: HEALTH TIPS (Hidden by default) -->
+        <section id="contentTips" class="content-section">
+          <h2>Health Tips & Guidance</h2>
+          <p>Simple, actionable medical tips translation in Hindi and English.</p>
+          <div class="tips-container">
+            <div class="tip-card">
+              <div class="tip-icon">🥗</div>
+              <h4>Healthy Diet for Elderly</h4>
+              <p>Include seasonal vegetables, whole grains, and lentils. Limit salt intake to regulate blood pressure.</p>
+            </div>
+            <div class="tip-card">
+              <div class="tip-icon">🏃</div>
+              <h4>Daily Gentle Walk</h4>
+              <p>Walking for 20-30 minutes early in the morning maintains heart health and joint mobility.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: SPECIALIST CONNECT (Hidden by default) -->
+        <section id="contentSpecialist" class="content-section">
+          <h2>Specialist Connect</h2>
+          <p>Book video consultations with top city doctors assisted by your health worker.</p>
+          <div class="specialist-list">
+            <div class="doctor-card">
+              <div class="doc-avatar">AV</div>
+              <div class="doc-info">
+                <h3>Dr. Alok Verma</h3>
+                <span class="doc-specialty">Cardiologist</span>
+                <p class="doc-meta">📍 Prayagraj General Hospital • 12 Yrs Exp</p>
+                <div class="doc-time">📅 Next Consultation: Tomorrow, 10:30 AM</div>
+              </div>
+              <button class="btn btn-primary">Join Video Consultation</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 6: SYMPTOM CHECKER MODULE (Conversational Assist Interface) -->
+        <section id="contentSymptomChecker" class="content-section">
+          <div class="symptom-checker-layout">
+            <header class="section-header-row">
+              <button class="btn-back" id="btnBackToDashboard">← Back to Dashboard</button>
+              <div class="header-text-block">
+                <h2>Health Assistant Symptom Checker</h2>
+                <p>Describe your symptoms simply below, using voice or text in Hindi or English.</p>
+              </div>
+            </header>
+
+            <div class="symptom-grid-wrapper">
+              <!-- Chat Container -->
+              <div class="chat-assistant-container">
+                <div class="chat-window" id="chatWindow">
+                  <div class="chat-bubble assistant">
+                    <div class="bubble-avatar">🤖</div>
+                    <div class="bubble-content">
+                      <p>Namaste! I am your GramSwasthya Health Assistant. How can I help you today? Please describe your symptoms or click a suggestion below.</p>
+                      <p class="hindi-translation">नमस्ते! मैं आपका स्वास्थ्य सहायक हूँ। आज आप कैसा महसूस कर रहे हैं? अपनी समस्या यहाँ लिखें या नीचे दिए गए बटनों पर क्लिक करें।</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Input area -->
+                <div class="chat-input-area">
+                  <div class="suggestion-chips-container">
+                    <button class="chip-btn" data-symptom="Fever, cough, body pain">🤒 Fever & Cough (बुखार)</button>
+                    <button class="chip-btn" data-symptom="Chest pain and breathing difficulty">🫀 Chest Pain (सीने में दर्द)</button>
+                    <button class="chip-btn" data-symptom="Stomach ache and vomiting">🤢 Stomach Ache (पेट दर्द)</button>
+                    <button class="chip-btn" data-symptom="Mild headache and tiredness">🤕 Mild Headache (सिर दर्द)</button>
+                  </div>
+
+                  <form class="chat-form" id="chatForm" onsubmit="return false;">
+                    <button type="button" class="voice-input-btn" id="btnVoiceInput" aria-label="Speech Input">
+                      <svg class="mic-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                        <path d="M19 10v1a7 7 0 0 1-14 0v-1"></path>
+                        <line x1="12" y1="19" x2="12" y2="22"></line>
+                      </svg>
+                      <span class="pulse-mic"></span>
+                    </button>
+
+                    <input 
+                      type="text" 
+                      id="chatInput" 
+                      placeholder="Type symptoms in English or Hindi (जैसे: सिर दर्द है)..." 
+                      autocomplete="off"
+                    >
+                    
+                    <button type="submit" class="send-btn" id="btnSendChat" aria-label="Send Message">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                      </svg>
+                    </button>
+                  </form>
+                  <div class="voice-status-indicator" id="voiceStatusIndicator">Listening... Speak now.</div>
+                </div>
+              </div>
+
+              <!-- Recommendation Analysis Result Panel -->
+              <div class="analysis-result-panel d-none" id="analysisResultPanel">
+                <div class="analysis-card-header">
+                  <h3>🔍 Symptom Analysis</h3>
+                  <span class="severity-badge" id="severityBadge">Unknown</span>
+                </div>
+                <div class="analysis-card-body">
+                  <div class="analysis-item-card">
+                    <span class="item-icon">📝</span>
+                    <div class="item-text">
+                      <h4>Symptom Summary</h4>
+                      <p id="symptomSummaryText">Waiting for description...</p>
+                    </div>
+                  </div>
+
+                  <div class="analysis-item-card">
+                    <span class="item-icon">🏥</span>
+                    <div class="item-text">
+                      <h4>Recommended Actions</h4>
+                      <p id="recommendationText">Please specify your health symptoms to get recommendations.</p>
+                    </div>
+                  </div>
+
+                  <div class="voice-speak-block">
+                    <button class="btn btn-secondary speech-btn" id="btnReadAloud">
+                      <span class="speaker-icon">🔊</span>
+                      <span>Listen to recommendation (सुनिए)</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 7: HEALTH RECORDS CONTENT (Hidden by default) -->
+        <section id="contentHealthRecords" class="content-section">
+          <div class="health-records-layout">
+            
+            <div class="records-header-row">
+              <div>
+                <h2>My Medical History & Records</h2>
+                <p>Upload prescriptions and medical reports to build your health timeline.</p>
+              </div>
+            </div>
+
+            <!-- Record Upload Panel & Form -->
+            <div class="records-upload-card">
+              <div class="upload-header">
+                <h3>📤 Upload New Document</h3>
+              </div>
+              <form id="recordUploadForm" onsubmit="return false;" class="upload-form-grid">
+                
+                <div class="form-row-three">
+                  <div class="form-group">
+                    <label for="recTitle">Document Title</label>
+                    <input type="text" id="recTitle" placeholder="e.g. Diabetes Follow-up, Chest X-Ray" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="recType">Record Type</label>
+                    <select id="recType" required>
+                      <option value="">Select Type</option>
+                      <option value="prescription">💊 Prescription (पर्चा)</option>
+                      <option value="report">🔬 Medical Report (रिपोर्ट)</option>
+                      <option value="certificate">🪪 Health Certificate (प्रमाण पत्र)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="recDate">Consultation/Test Date</label>
+                    <input type="date" id="recDate" required>
+                  </div>
+                </div>
+
+                <div class="form-row-two">
+                  <div class="form-group">
+                    <label for="recDoctor">Doctor / Medical Facility</label>
+                    <input type="text" id="recDoctor" placeholder="e.g. Dr. Verma, Prayagraj PHC" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="recFile">Select Document File</label>
+                    <div class="file-input-wrapper">
+                      <input type="file" id="recFile" accept="image/*,.pdf,.doc,.docx" required>
+                      <span class="file-custom-label" id="fileCustomLabel">📁 Choose prescription image or PDF</span>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="btnUploadRecord">Upload to Health History</button>
+              </form>
+            </div>
+
+            <!-- Chronological Vertical Timeline -->
+            <div class="timeline-wrapper">
+              <div class="timeline-header">
+                <h3>📅 Chronological Health History</h3>
+                <span class="timeline-count-badge" id="timelineCount">0 Records Found</span>
+              </div>
+              
+              <!-- Timeline Container (dynmically rendered by JS, styled with vertical line) -->
+              <div class="records-timeline" id="recordsTimeline">
+                <!-- Timeline items will be injected here dynamically by JS -->
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- SECTION 8: EMERGENCY SOS MODULE (Hidden by default) -->
+        <section id="contentEmergency" class="content-section">
+          <div class="emergency-layout-wrapper">
+            <header class="section-header-row">
+              <button class="btn-back" id="btnEmergencyBack">← Back to Dashboard</button>
+              <div class="header-text-block">
+                <h2>Emergency SOS Services</h2>
+                <p>One-click activation to share coordinates, notify family, and call ambulances.</p>
+              </div>
+            </header>
+
+            <div class="emergency-main-grid">
+              
+              <!-- Left Column: SOS Button, GPS location, and contact alert list -->
+              <div class="emergency-control-panel">
+                <!-- Large Pulsing SOS Action Button -->
+                <div class="sos-action-container">
+                  <button class="btn-sos-trigger" id="btnSosTrigger" aria-label="Trigger emergency alert">
+                    <span class="sos-glow-circle ring1"></span>
+                    <span class="sos-glow-circle ring2"></span>
+                    <span class="sos-inner-circle">
+                      <span class="sos-txt">SOS</span>
+                      <span class="sos-subtxt">Press to Activate</span>
+                    </span>
+                  </button>
+                  <p class="sos-status-label" id="sosStatusLabel">System Ready • Click once in emergency</p>
+                  
+                  <!-- Active Alert Banner (hidden initially) -->
+                  <div class="sos-active-banner d-none" id="sosActiveBanner">
+                    <span class="banner-siren">🚨</span>
+                    <div>
+                      <h4 id="sosAlertHeader">Emergency Alarm Activated</h4>
+                      <p id="sosAlertDesc">Notifying emergency services in <strong id="sosCountdown">5</strong> seconds...</p>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" id="btnCancelActiveSos">Cancel Alert</button>
+                  </div>
+                </div>
+
+                <!-- Live Location Card -->
+                <div class="emergency-card card-location">
+                  <div class="ecard-header">
+                    <h4>📍 Live Location Sharing</h4>
+                    <span class="badge badge-success" id="gpsBadge">Sharing Active</span>
+                  </div>
+                  <div class="ecard-body">
+                    <div class="location-details">
+                      <div class="loc-row"><span>Status:</span> <strong id="locStatus">GPS Position Shared (accuracy ±5m)</strong></div>
+                      <div class="loc-row"><span>Village:</span> <strong id="locVillage">Rampur Village, Soraon Block</strong></div>
+                      <div class="loc-row"><span>Coordinates:</span> <strong id="locCoords">25.5684° N, 81.8462° E</strong></div>
+                    </div>
+                    <button class="btn btn-outline btn-full btn-sm" id="btnShareLocation">
+                      <span>🔄 Refresh GPS Location</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Emergency Contact alerts state list -->
+                <div class="emergency-card card-contacts">
+                  <div class="ecard-header">
+                    <h4>📞 Emergency Contacts Notified</h4>
+                    <span class="badge badge-warning" id="notifyBadge">Ready</span>
+                  </div>
+                  <div class="ecard-body">
+                    <ul class="emergency-contact-status-list">
+                      <li>
+                        <span class="contact-dot" id="dotAsha"></span>
+                        <div class="contact-info">
+                          <h5>Sunita Devi (ASHA Worker)</h5>
+                          <p>+91 8877665544 • Local Panchayat Responder</p>
+                        </div>
+                        <span class="status-label" id="lblAsha">Waiting...</span>
+                      </li>
+                      <li>
+                        <span class="contact-dot" id="dotPrimary"></span>
+                        <div class="contact-info">
+                          <h5>Vijay Kumar (Son - Primary Contact)</h5>
+                          <p>+91 9876543210 • Emergency Contact</p>
+                        </div>
+                        <span class="status-label" id="lblPrimary">Waiting...</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Right Column: Emergency Medical Card (dynamic, for first responders) -->
+              <div class="emergency-sidebar-panel">
+                <div class="emergency-card card-med-pass">
+                  <div class="ecard-header red-header">
+                    <h4>🩺 EMERGENCY MEDICAL CARD</h4>
+                    <span class="badge badge-danger">FIRST RESPONDER PASS</span>
+                  </div>
+                  <div class="ecard-body med-pass-body">
+                    <div class="med-pass-name-row">
+                      <h3 id="emCardName">Ramesh Kumar</h3>
+                      <span class="med-pass-age" id="emCardAgeGen">Age: 62 / Male</span>
+                    </div>
+
+                    <div class="med-pass-critical-grid">
+                      <div class="critical-field danger-alert">
+                        <span>🩸 BLOOD GROUP</span>
+                        <strong id="emCardBlood">O+ Positive</strong>
+                      </div>
+                      <div class="critical-field danger-alert">
+                        <span>⚠️ DRUG ALLERGIES</span>
+                        <strong id="emCardAllergies">Penicillin</strong>
+                      </div>
+                      <div class="critical-field">
+                        <span>🧬 CHRONIC DISEASES</span>
+                        <strong id="emCardDiseases">Diabetes, Hypertension</strong>
+                      </div>
+                      <div class="critical-field">
+                        <span>🪪 ABHA ID NUMBER</span>
+                        <strong id="emCardAbha">91-8204-5820-9024</strong>
+                      </div>
+                    </div>
+
+                    <div class="med-pass-meta-row">
+                      <div class="meta-field">
+                        <span>ASHA Worker</span>
+                        <strong id="emCardAsha">Sunita Devi (+91 8877665544)</strong>
+                      </div>
+                      <div class="meta-field">
+                        <span>Primary Address</span>
+                        <strong id="emCardAddress">Village Rampur, Soraon, Prayagraj, UP</strong>
+                      </div>
+                    </div>
+
+                    <div class="first-responder-footer">
+                      <p>⚠️ Responders: Scan QR on front of card to view full diagnostic reports.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Emergency Directory: Ambulance and Medical facilities -->
+                <div class="emergency-card card-directory">
+                  <div class="ecard-header">
+                    <h4>🚨 Emergency Directory</h4>
+                  </div>
+                  <div class="ecard-body directory-body">
+                    
+                    <!-- Direct Hotline dials -->
+                    <div class="directory-list-section">
+                      <h5>Ambulance Contact Information</h5>
+                      <div class="directory-item highlight-item">
+                        <div class="dir-icon">🚑</div>
+                        <div class="dir-details">
+                          <h6>National Ambulance Helpline</h6>
+                          <p>108 • 24/7 Free Emergency Service</p>
+                        </div>
+                        <a href="tel:108" class="btn btn-primary btn-sm btn-call">📞 Call 108</a>
+                      </div>
+                      <div class="directory-item">
+                        <div class="dir-icon">🏥</div>
+                        <div class="dir-details">
+                          <h6>ASHA Local Clinic Jeep</h6>
+                          <p>+91 9988770011 • Village Transit</p>
+                        </div>
+                        <a href="tel:+919988770011" class="btn btn-outline btn-sm btn-call">📞 Call</a>
+                      </div>
+                    </div>
+
+                    <!-- Nearby Hospitals -->
+                    <div class="directory-list-section">
+                      <h5>Nearby Hospitals & Trauma Centers</h5>
+                      <div class="directory-item">
+                        <div class="dir-icon">🏥</div>
+                        <div class="dir-details">
+                          <h6>Soraon Community Health Center (CHC)</h6>
+                          <p>Distance: 3.2 km • Primary Hospital</p>
+                        </div>
+                        <a href="tel:+91532244011" class="btn btn-outline btn-sm btn-call">📞 Call</a>
+                      </div>
+                      <div class="directory-item">
+                        <div class="dir-icon">🏛️</div>
+                        <div class="dir-details">
+                          <h6>Prayagraj District Hospital</h6>
+                          <p>Distance: 14.5 km • Specialty Care</p>
+                        </div>
+                        <a href="tel:+91532255022" class="btn btn-outline btn-sm btn-call">📞 Call</a>
+                      </div>
+                    </div>
+
+                    <!-- Nearby Clinics -->
+                    <div class="directory-list-section">
+                      <h5>Nearby Clinics & Sub-centers</h5>
+                      <div class="directory-item">
+                        <div class="dir-icon">🩺</div>
+                        <div class="dir-details">
+                          <h6>Gram Panchayat Welfare Clinic</h6>
+                          <p>Distance: 400m • Daily General Doctor</p>
+                        </div>
+                        <a href="tel:+91532299011" class="btn btn-outline btn-sm btn-call">📞 Call</a>
+                      </div>
+                      <div class="directory-item">
+                        <div class="dir-icon">👩‍⚕️</div>
+                        <div class="dir-details">
+                          <h6>ASHA Worker Sub-center Office</h6>
+                          <p>Distance: 1.1 km • First Aid & Vaccines</p>
+                        </div>
+                        <a href="tel:+918877665544" class="btn btn-outline btn-sm btn-call">📞 Call</a>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- EMERGENCY SOS MODAL ACTIVE OVERLAY -->
+  <div class="sos-modal-overlay" id="sosModal">
+    <div class="sos-modal-card">
+      <div class="sos-icon-pulse">🚨</div>
+      <h2>EMERGENCY SOS ACTIVATED</h2>
+      <p class="sos-desc">A medical emergency alert has been sent to:</p>
+      
+      <div class="sos-alert-list">
+        <div class="sos-recipient">
+          <span class="dot active"></span>
+          <span>ASHA Worker (Sunita Devi) - <strong>Notified (SMS sent)</strong></span>
+        </div>
+        <div class="sos-recipient">
+          <span class="dot active"></span>
+          <span>Gram Panchayat Health Officer - <strong>Notified</strong></span>
+        </div>
+        <div class="sos-recipient">
+          <span class="dot active"></span>
+          <span>Primary Contact (Son: Vijay Kumar) - <strong>SMS Alert Sent</strong></span>
+        </div>
+        <div class="sos-recipient">
+          <span class="dot active-ambulance"></span>
+          <span>108 Ambulance Dispatch - <strong>Connecting Dispatch...</strong></span>
+        </div>
+      </div>
+
+      <div class="sos-actions">
+        <button class="btn btn-primary" id="btnCall108">📞 Call 108 Ambulance Now</button>
+        <button class="btn btn-secondary text-danger" id="btnCancelSos">Cancel SOS Alert</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- A small floating debug helper to toggle between Login and Dashboard for developer/user convenience -->
+  <div class="debug-view-toggle" id="debugToggle">
+    <span>View Mode: </span>
+    <button class="debug-btn active" id="debugShowLogin">Login View</button>
+    <button class="debug-btn" id="debugShowDashboard">Dashboard View</button>
+  </div>
+
+  <script src="./main.js" type="module"></script>
+</body>
+</html>
+
